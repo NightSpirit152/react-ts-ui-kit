@@ -1,39 +1,40 @@
 # React TS UI Kit
+en English | [🇷🇺 Russian](README.ru.md)
 
-Набор переиспользуемых React-компонентов на TypeScript поверх Ant Design: универсальная таблица с пагинацией, декларативная форма-модалка и поле поиска с debounce.
+A set of reusable React components built with TypeScript on top of Ant Design: a generic table with pagination, a declarative form modal, and a debounced search input.
 
-Цель проекта — показать не вёрстку конкретного экрана, а **проектирование компонентов**: дженерики, кастомные хуки, чистые и предсказуемые пропсы, которые можно переиспользовать в разных частях приложения.
+The goal of this project is not to showcase the layout of a specific screen, but to demonstrate **component design**: generics, custom hooks, and clean, predictable props that can be reused across different parts of an application.
 
-## Компоненты
+## Components
 
 ### `DataTable<T>`
-Обёртка над `antd.Table` с дженериком по типу строки. Пагинация, сортировка колонок и обработчик клика по строке настраиваются через пропсы — сам компонент ничего не знает о конкретной сущности (Product, User, Order — без разницы).
+A wrapper around `antd.Table` with a generic row type. Pagination, column sorting, and the row click handler are configured through props, so the component does not know anything about a specific entity (Product, User, Order, etc.).
 
 ### `FormModal<T>`
-Модалка с формой, которая **собирается по конфигу полей** (`FieldConfig[]`), а не хардкодится под одну сущность. Одна и та же модалка используется и для создания, и для редактирования — просто передаётся `initialValues`.
+A modal with a form that is **built from a field config** (`FieldConfig[]`) instead of being hardcoded for a single entity. The same modal is used for both create and edit flows by passing `initialValues`.
 
 ### `SearchInput` + `useDebounce`
-Поле поиска, которое не дёргает колбэк на каждое нажатие клавиши, а ждёт паузы в вводе. Логика задержки вынесена в отдельный переиспользуемый хук `useDebounce<T>`.
+A search input that does not call the callback on every keystroke, but waits for a pause in typing. The delay logic is extracted into a separate reusable hook, `useDebounce<T>`.
 
-## Демо
+## Demo
 
-`src/App.tsx` — рабочий пример: таблица медикаментов с поиском и добавлением новой записи через модалку, всё на трёх компонентах выше.
+`src/App.tsx` is a working example: a medication table with search and adding a new record through a modal, all built with the three components above.
 
-## Стек
+## Stack
 
 React 18 · TypeScript · Ant Design 5 · Vite · Jest · React Testing Library
 
-## Запуск
+## Getting Started
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Тесты
+## Tests
 
 ```bash
 npm test
 ```
 
-7 тестов: `useDebounce` (таймеры через `jest.useFakeTimers`), `DataTable` (рендер данных, состояние загрузки), `FormModal` (валидация обязательных полей, сабмит с данными).
+7 tests: `useDebounce` (timers via `jest.useFakeTimers`), `DataTable` (data rendering, loading state), and `FormModal` (required field validation, submitting form data).
